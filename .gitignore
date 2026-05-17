@@ -1,0 +1,4 @@
+node_modules/
+data/instructions.json
+data/employees.json
+.env

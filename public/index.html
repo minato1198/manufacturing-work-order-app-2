@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作業指示システム</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ログイン画面 -->
+    <section id="login-view" class="view">
+      <div class="login-card">
+        <h1>作業指示システム</h1>
+        <p class="subtitle">従業員IDを入力してください</p>
+        <form id="login-form">
+          <label for="employee-id">従業員ID</label>
+          <input type="text" id="employee-id" placeholder="例: EMP001" required autocomplete="off">
+          <button type="submit" class="btn btn-primary">ログイン</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ホーム画面（作業選択） -->
+    <section id="home-view" class="view hidden">
+      <header class="top-bar">
+        <h1>作業指示一覧</h1>
+        <div class="user-info">
+          <span id="user-name"></span> さん
+          <button id="logout-btn" class="btn btn-small">ログアウト</button>
+        </div>
+      </header>
+      <main class="instruction-list" id="instruction-list">
+        <!-- JSで動的に生成 -->
+      </main>
+    </section>
+
+    <!-- ステップ実行画面 -->
+    <section id="execution-view" class="view hidden">
+      <header class="top-bar">
+        <button id="back-to-home" class="btn btn-small">一覧に戻る</button>
+        <h1 id="instruction-title"></h1>
+      </header>
+      <main class="execution-main">
+        <!-- ステップインジケーター -->
+        <div class="step-indicator" id="step-indicator"></div>
+
+        <!-- 現在ステップ内容 -->
+        <div class="step-content" id="step-content">
+          <!-- JSで動的に生成 -->
+        </div>
+      </main>
+    </section>
+
+    <!-- 完了画面 -->
+    <section id="completion-view" class="view hidden">
+      <div class="completion-card">
+        <h1>作業が完了しました</h1>
+        <p id="completion-message"></p>
+        <button id="go-home-btn" class="btn btn-primary">ホームに戻る</button>
+      </div>
+    </section>
+
+    <!-- 異常報告モーダル -->
+    <dialog id="issue-dialog" class="modal">
+      <h2>異常報告</h2>
+      <form id="issue-form">
+        <label for="issue-type">種類</label>
+        <select id="issue-type" required>
+          <option value="">選択してください</option>
+          <option value="part-missing">部材不足</option>
+          <option value="defect">不良品発見</option>
+          <option value="equipment">機械異常</option>
+          <option value="other">その他</option>
+        </select>
+        <label for="issue-comment">備考</label>
+        <textarea id="issue-comment" rows="4" placeholder="状況を記載してください"></textarea>
+        <div class="modal-actions">
+          <button type="submit" class="btn btn-primary">報告する</button>
+          <button type="button" id="close-issue-dialog" class="btn btn-secondary">キャンセル</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
